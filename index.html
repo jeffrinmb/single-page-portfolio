@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jeffrin Mathew Benny - Lead Software Engineer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-color: #2563eb;
+        --secondary-color: #1e40af;
+        --text-dark: #1f2937;
+        --text-light: #6b7280;
+        --bg-light: #f9fafb;
+        --border-color: #e5e7eb;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        background-color: #ffffff;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header/Hero Section */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        color: white;
+        padding: 80px 0 60px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 3em;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .hero .title {
+        font-size: 1.5em;
+        margin-bottom: 20px;
+        opacity: 0.95;
+      }
+
+      .hero .bio {
+        max-width: 800px;
+        margin: 0 auto 30px;
+        font-size: 1.1em;
+        line-height: 1.8;
+        opacity: 0.9;
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .contact-links a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 5px;
+        transition: all 0.3s;
+        font-size: 0.95em;
+      }
+
+      .contact-links a:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      /* Section Styles */
+      section {
+        padding: 60px 0;
+      }
+
+      section:nth-child(even) {
+        background-color: var(--bg-light);
+      }
+
+      .section-title {
+        font-size: 2.2em;
+        margin-bottom: 40px;
+        text-align: center;
+        color: var(--text-dark);
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: var(--primary-color);
+        border-radius: 2px;
+      }
+
+      /* Skills Section */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      .skill-tag {
+        background: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+        border: 2px solid var(--border-color);
+      }
+
+      .skill-tag:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        border-color: var(--primary-color);
+      }
+
+      /* Experience Section */
+      .experience-item {
+        background: white;
+        padding: 30px;
+        margin-bottom: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .experience-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .experience-header h3 {
+        font-size: 1.5em;
+        color: var(--primary-color);
+      }
+
+      .company {
+        font-size: 1.2em;
+        color: var(--text-dark);
+        margin-top: 5px;
+      }
+
+      .date-location {
+        text-align: right;
+        color: var(--text-light);
+      }
+
+      .experience-item ul {
+        margin-left: 20px;
+        margin-top: 15px;
+      }
+
+      .experience-item li {
+        margin-bottom: 10px;
+        color: var(--text-dark);
+      }
+
+      /* Projects Section */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .project-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      .project-card h3 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+        font-size: 1.3em;
+      }
+
+      .project-date {
+        color: var(--text-light);
+        font-size: 0.9em;
+        margin-bottom: 15px;
+      }
+
+      .project-card ul {
+        margin-left: 20px;
+      }
+
+      .project-card li {
+        margin-bottom: 8px;
+        font-size: 0.95em;
+      }
+
+      /* Achievements Section */
+      .achievements-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .achievement-card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border-top: 3px solid var(--primary-color);
+      }
+
+      .achievement-card h3 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+        font-size: 1.1em;
+      }
+
+      .achievement-card p {
+        color: var(--text-light);
+        font-size: 0.9em;
+      }
+
+      /* Education Section */
+      .education-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .education-card h3 {
+        color: var(--primary-color);
+        font-size: 1.5em;
+        margin-bottom: 10px;
+      }
+
+      .education-card .institution {
+        font-size: 1.2em;
+        color: var(--text-dark);
+        margin-bottom: 10px;
+      }
+
+      .education-details {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 15px;
+        color: var(--text-light);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--text-dark);
+        color: white;
+        text-align: center;
+        padding: 30px 0;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2em;
+        }
+
+        .hero .title {
+          font-size: 1.2em;
+        }
+
+        .section-title {
+          font-size: 1.8em;
+        }
+
+        .experience-header {
+          flex-direction: column;
+        }
+
+        .date-location {
+          text-align: left;
+        }
+
+        .skills-grid {
+          grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        }
+      }
+
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <div class="hero">
+      <div class="container">
+        <h1>Jeffrin Mathew Benny</h1>
+        <div class="title">Lead Software Engineer</div>
+        <p class="bio">
+          Technical Specialist & Lead Software Engineer with 7+ years of backend
+          experience, including 4+ years in Node.js/NestJS and strong .NET
+          skills. Proficient in JavaScript, TypeScript, and databases like
+          MongoDB, Cassandra, ElasticSearch, MySQL, PostgreSQL, and Oracle SQL.
+          Passionate about building scalable, high-performance solutions and
+          driving innovation through collaboration and mentorship.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:jeffrinmb@gmail.com">✉️ Email</a>
+          <a href="https://linkedin.com/in/jeffrin-mathew-benny" target="_blank"
+            >💼 LinkedIn</a
+          >
+          <a href="https://github.com/jeffrinmb" target="_blank">💻 GitHub</a>
+          <a href="https://twitter.com/jeffrin_mb" target="_blank"
+            >🐦 Twitter</a
+          >
+          <a href="tel:+918111842399">📱 +91 811 184 2399</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-tag">Node.js</div>
+          <div class="skill-tag">NestJS</div>
+          <div class="skill-tag">JavaScript</div>
+          <div class="skill-tag">TypeScript</div>
+          <div class="skill-tag">ASP.NET</div>
+          <div class="skill-tag">ASP.NET MVC</div>
+          <div class="skill-tag">C#</div>
+          <div class="skill-tag">MongoDB</div>
+          <div class="skill-tag">Cassandra</div>
+          <div class="skill-tag">ElasticSearch</div>
+          <div class="skill-tag">Oracle SQL</div>
+          <div class="skill-tag">PostgreSQL</div>
+          <div class="skill-tag">MySQL</div>
+          <div class="skill-tag">Kafka</div>
+          <div class="skill-tag">REST API</div>
+          <div class="skill-tag">ReactJS</div>
+          <div class="skill-tag">HTML/CSS</div>
+          <div class="skill-tag">Git</div>
+          <div class="skill-tag">Azure (AZ-900)</div>
+          <div class="skill-tag">Team Management</div>
+          <div class="skill-tag">Agile</div>
+          <div class="skill-tag">SonarQube</div>
+          <div class="skill-tag">Postman</div>
+          <div class="skill-tag">Shell Scripting</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="container">
+        <h2 class="section-title">Work Experience</h2>
+
+        <div class="experience-item">
+          <div class="experience-header">
+            <div>
+              <h3>Lead Software Engineer</h3>
+              <div class="company">Experion Technologies</div>
+            </div>
+            <div class="date-location">
+              <div>January 2022 - Present</div>
+              <div>Kochi, India</div>
+            </div>
+          </div>
+          <ul>
+            <li>
+              Lead and mentor a team of backend developers, improving team
+              productivity and code quality
+            </li>
+            <li>
+              Spearhead API and application development in NestJS/Node.js,
+              delivering scalable, high-performance backend systems
+            </li>
+            <li>
+              Design and optimize RESTful and Web APIs, resulting in faster
+              response times and reliable integrations
+            </li>
+            <li>
+              Implement solutions using Cassandra, MongoDB, ElasticSearch,
+              Kafka, ensuring high availability and efficient data processing
+            </li>
+            <li>
+              Translate client requirements into robust software solutions,
+              reducing delivery time and improving customer satisfaction
+            </li>
+            <li>
+              Drive modernization initiatives, including system upgrades and
+              performance optimizations, enhancing platform stability
+            </li>
+            <li>
+              Establish and enforce coding standards, security guidelines, and
+              documentation practices, improving maintainability across projects
+            </li>
+            <li>
+              Integrating AI Solutions in Code Development reducing the
+              development effort up to 25%
+            </li>
+          </ul>
+        </div>
+
+        <div class="experience-item">
+          <div class="experience-header">
+            <div>
+              <h3>Systems Engineer</h3>
+              <div class="company">Tata Consultancy Services</div>
+            </div>
+            <div class="date-location">
+              <div>September 2018 - January 2022</div>
+              <div>Kochi, India</div>
+            </div>
+          </div>
+          <ul>
+            <li>
+              Developed and maintained web applications using ASP.NET, ADO.NET,
+              ASP.NET MVC, and Web Services, delivering solutions aligned with
+              customer requirements
+            </li>
+            <li>
+              Designed and optimized Oracle SQL and Microsoft SQL databases,
+              creating/updating stored procedures to improve query efficiency
+              and data integrity
+            </li>
+            <li>
+              Analyzed user requirements, identified issues in existing
+              applications, and implemented fixes, reducing reported defects by
+              25-30%
+            </li>
+            <li>
+              Contributed to application design and functionality enhancements,
+              resulting in improved user experience and operational efficiency
+            </li>
+            <li>
+              Managed project access controls for associates and ensured audit
+              compliance, strengthening system security and adherence to
+              standards
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Key Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <h3>Career Development Portals</h3>
+            <div class="project-date">
+              Experion Technologies | January 2022 - Present
+            </div>
+            <ul>
+              <li>Leading a team of Backend Developers</li>
+              <li>Integrating AI Solutions to the Application</li>
+              <li>Developing business critical solutions</li>
+              <li>Performing infrastructure upgrades</li>
+              <li>
+                Integrating third-party services for better customer experience
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <h3>Insurance Management Portal</h3>
+            <div class="project-date">TCS | July 2021 - January 2022</div>
+            <ul>
+              <li>
+                Created solution for online document generation from Portal
+              </li>
+              <li>Completed business critical solution in short time frame</li>
+              <li>
+                Portal used for creating quotes and insurance for consumers
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <h3>Travel Management Portal</h3>
+            <div class="project-date">TCS | January 2020 - June 2021</div>
+            <ul>
+              <li>Portal for submitting and reimbursing travel expenses</li>
+              <li>Managed Travel & Expense claims for Annual Meetings</li>
+              <li>Handled delegates from all over the world</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <h3>Capacity Development Portal</h3>
+            <div class="project-date">TCS | November 2018 - December 2019</div>
+            <ul>
+              <li>Portal for registering for training programs</li>
+              <li>Upgraded Application from older .NET version to latest</li>
+              <li>Deployed in new infrastructure</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+      <div class="container">
+        <h2 class="section-title">Achievements & Awards</h2>
+        <div class="achievements-grid">
+          <div class="achievement-card">
+            <h3>🏆 R & R Award - Q1 2023</h3>
+            <p>Experion Technologies - Best Performance in Quarter 1 of 2023</p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>⭐ Team Spot Awards</h3>
+            <p>
+              Experion Technologies - Multiple awards for proper project
+              deliveries
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>💎 Digital Cadre Associate</h3>
+            <p>
+              TCS - Identified as Digital Cadre Associate after assessments and
+              interviews
+            </p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>🎓 ILP Kudos Award</h3>
+            <p>TCS Ahmedabad - Best Performer in Training Period</p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>👏 Client Appreciation</h3>
+            <p>Developing Fix for High Impact Issue</p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>🌟 Special Initiative Award</h3>
+            <p>TCS - Recognition for exceptional contributions</p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>⚡ On The Spot Awards</h3>
+            <p>TCS - Multiple awards for immediate problem solving</p>
+          </div>
+
+          <div class="achievement-card">
+            <h3>🤝 Best Team Award</h3>
+            <p>TCS - Recognition for outstanding team performance</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="education-card">
+          <h3>Bachelor of Technology</h3>
+          <div class="institution">Electronics & Communication Engineering</div>
+          <div class="institution">Mar Athanasius College of Engineering</div>
+          <div class="education-details">
+            <div>📅 August 2014 - May 2018</div>
+            <div>📍 Kothamangalam, Ernakulam, Kerala</div>
+            <div>🎯 CGPA: 8.28 (First Class with Honors)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>© 2024 Jeffrin Mathew Benny. All rights reserved.</p>
+        <p style="margin-top: 10px; opacity: 0.8">
+          Kochi, India | Available for exciting opportunities
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
